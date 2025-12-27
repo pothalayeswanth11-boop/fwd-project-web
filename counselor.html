@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counselor Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="courses.html">Courses</a>
+  <a href="counselor.html">Dashboard</a>
+  <a href="about.html">About</a>
+  <a href="index.html">Logout</a>
+</nav>
+
+<div class="theme-switcher">
+  <button class="btn" onclick="setTheme('light')">Light</button>
+  <button class="btn" onclick="setTheme('dark')">Dark</button>
+</div>
+
+<section class="container">
+  <h2>Counselor Dashboard</h2>
+
+  <form id="addCourseForm" class="card">
+    <h3>Add New Course</h3>
+    <label>Course Title:</label>
+    <input type="text" id="courseTitle" placeholder="Enter course name" required>
+
+    <label>Description:</label>
+    <textarea id="courseDesc" placeholder="Enter course details"></textarea>
+
+    <button class="btn">Add Course</button>
+  </form>
+
+  <form id="uploadAssignmentForm" class="card">
+    <h3>Upload Assignment Questions</h3>
+    <label>Assignment Title:</label>
+    <input type="text" id="assignTitle" placeholder="Enter assignment name" required>
+
+    <label>Select Course:</label>
+    <select id="assignCourse"></select>
+
+    <label>Upload File (optional):</label>
+    <input type="file" id="assignFile">
+
+    <button class="btn">Upload</button>
+  </form>
+
+  <div class="card" id="historyCard">
+    <h3>Uploaded Assignments</h3>
+    <table id="assignmentHistory">
+      <tr><th>Title</th><th>Course</th><th>File</th></tr>
+    </table>
+  </div>
+
+</section>
+
+<script>
+function setTheme(theme){
+  document.body.className = theme;
+  const containers = document.querySelectorAll('.container');
+  containers.forEach(c => c.className = 'container '+theme);
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.className = 'card '+theme);
+  localStorage.setItem('theme', theme);
+}
+setTheme(localStorage.getItem('theme') || 'light');
+
+// Load Courses into dropdown
+let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+const assignCourse = document.getElementById('assignCourse');
+courses.forEach(c => {
+  let option = document.createElement('option');
+  option.value = c.title;
+  option.textContent = c.title;
+  assignCourse.appendChild(option);
+});
+
+// Add new course
+document.getElementById('addCourseForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('courseTitle').value;
+  const desc = document.getElementById('courseDesc').value;
+  courses.push({title, desc});
+  localStorage.setItem('courses', JSON.stringify(courses));
+  alert('Course added!');
+  location.reload();
+});
+
+// Upload assignment
+let assignments = JSON.parse(localStorage.getItem('assignments') || '[]');
+const table = document.getElementById('assignmentHistory');
+
+document.getElementById('uploadAssignmentForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = document.getElementById('assignTitle').value;
+  const course = document.getElementById('assignCourse').value;
+  const fileInput = document.getElementById('assignFile');
+  const fileName = fileInput.files[0] ? fileInput.files[0].name : 'No file';
+  assignments.push({title, course, fileName});
+  localStorage.setItem('assignments', JSON.stringify(assignments));
+  alert('Assignment uploaded!');
+  location.reload();
+});
+
+// Load assignment history
+assignments.forEach(a => {
+  let row = table.insertRow();
+  row.insertCell(0).textContent = a.title;
+  row.insertCell(1).textContent = a.course;
+  row.insertCell(2).textContent = a.fileName;
+});
+</script>
+</body>
+</html>

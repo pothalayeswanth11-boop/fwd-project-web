@@ -1,0 +1,170 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: all 0.3s;
+}
+
+nav {
+  padding: 10px 0;
+  text-align: center;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 15px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #1abc9c;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 15px rgba(0,0,0,0.1);
+}
+
+.card {
+  background: #ecf0f1;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0px 1px 8px rgba(0,0,0,0.1);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+button, .btn {
+  display: inline-block;
+  background: #2980b9;
+  color: white;
+  padding: 10px 20px;
+  margin-top: 10px;
+  text-decoration: none;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: #1abc9c;
+}
+
+.role-selection {
+  text-align: center;
+  margin-top: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background: #2980b9;
+  color: #fff;
+}
+
+.theme-switcher {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.theme-switcher .btn {
+  margin: 0 5px;
+}
+
+/* Themes */
+body.light {
+  background:#2980b9;
+  color: #2c3e50;
+}
+
+body.dark {
+  background: #1d1834;
+  color: #ecf0f1;
+}
+
+nav.light {
+  background: #2c3e50;
+}
+
+nav.dark {
+  background: #34495e;
+}
+
+.container.light {
+  background: #fff;
+}
+
+.container.dark {
+  background: #2c3e50;
+}
+
+.card.light {
+  background: #ecf0f1;
+}
+
+.card.dark {
+  background: #7f8c8d;
+}
+/* Notification / Alert */
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1abc9c;
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 5px;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s ease;
+  z-index: 1000;
+}
+
+.alert.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Smooth animations for inputs and buttons */
+input, select, textarea {
+  transition: all 0.3s ease;
+}
+
+button, .btn {
+  transition: all 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}

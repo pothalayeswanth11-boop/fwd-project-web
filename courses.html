@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="student.html">Student</a>
+  <a href="counselor.html">Counselor</a>
+  <a href="courses.html">Courses</a>
+  <a href="about.html">About</a>
+  <a href="index.html">Logout</a>
+</nav>
+
+<div class="theme-switcher">
+  <button class="btn" onclick="setTheme('light')">Light</button>
+  <button class="btn" onclick="setTheme('dark')">Dark</button>
+</div>
+
+<section class="container">
+  <h2>Available Courses</h2>
+  <div id="courseList"></div>
+</section>
+
+<script>
+function setTheme(theme){
+  document.body.className = theme;
+  const containers = document.querySelectorAll('.container');
+  containers.forEach(c => c.className = 'container '+theme);
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.className = 'card '+theme);
+  localStorage.setItem('theme', theme);
+}
+setTheme(localStorage.getItem('theme') || 'light');
+
+// Load Courses
+let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+const courseList = document.getElementById('courseList');
+
+if(courses.length === 0){
+  courseList.innerHTML = '<p>No courses available.</p>';
+} else {
+  courses.forEach(c => {
+    let card = document.createElement('div');
+    card.className = 'card '+(localStorage.getItem('theme')||'light');
+    card.innerHTML = `<h3>${c.title}</h3><p>${c.desc}</p>`;
+    courseList.appendChild(card);
+  });
+}
+
+document.getElementById('enrollForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const course = courseSelect.value;
+  enrollments.push(course);
+  localStorage.setItem('enrollments', JSON.stringify(enrollments));
+  showAlert(`Enrolled in "${course}" successfully!`, 2000);
+  setTimeout(()=>{ location.reload(); }, 1000);
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="courses.html">Courses</a>
+  <a href="student.html">Dashboard</a>
+  <a href="about.html">About</a>
+  <a href="index.html">Logout</a>
+</nav>
+
+<div class="theme-switcher">
+  <button class="btn" onclick="setTheme('light')">Light</button>
+  <button class="btn" onclick="setTheme('dark')">Dark</button>
+</div>
+
+<section class="container">
+  <h2>Student Dashboard</h2>
+
+  <form id="enrollForm" class="card">
+    <h3>Enroll in a Course</h3>
+    <label>Select Course:</label>
+    <select id="courseSelect"></select>
+    <button class="btn">Enroll</button>
+  </form>
+
+  <form id="submitForm" class="card">
+    <h3>Submit Assignment</h3>
+    <label>Assignment Title:</label>
+    <input type="text" id="submitTitle" placeholder="Enter assignment name" required>
+
+    <label>Select Course:</label>
+    <select id="submitCourse"></select>
+
+    <label>Upload File:</label>
+    <input type="file" id="submitFile">
+
+    <button class="btn">Submit</button>
+  </form>
+
+  <div class="card">
+    <h3>Enrollment History</h3>
+    <table id="enrollHistory">
+      <tr><th>Course</th></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Submitted Assignments</h3>
+    <table id="submitHistory">
+      <tr><th>Title</th><th>Course</th><th>File</th></tr>
+    </table>
+  </div>
+
+</section>
+
+<script>
+function setTheme(theme){
+  document.body.className = theme;
+  const containers = document.querySelectorAll('.container');
+  containers.forEach(c => c.className = 'container '+theme);
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.className = 'card '+theme);
+  localStorage.setItem('theme', theme);
+}
+setTheme(localStorage.getItem('theme') || 'light');
+
+let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+const courseSelect = document.getElementById('courseSelect');
+const submitCourse = document.getElementById('submitCourse');
+courses.forEach(c => {
+  let option1 = document.createElement('option'); option1.value=c.title; option1.text=c.title;
+  let option2 = document.createElement('option'); option2.value=c.title; option2.text=c.title;
+  courseSelect.appendChild(option1); submitCourse.appendChild(option2);
+});
+
+// Enrollment
+let enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+const enrollHistory = document.getElementById('enrollHistory');
+document.getElementById('enrollForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const course = courseSelect.value;
+  enrollments.push(course);
+  localStorage.setItem('enrollments', JSON.stringify(enrollments));
+  alert('Enrolled in '+course);
+  location.reload();
+});
+enrollments.forEach(c=>{
+  let row = enrollHistory.insertRow();
+  row.insertCell(0).textContent = c;
+});
+
+// Assignment Submission
+let submissions = JSON.parse(localStorage.getItem('submissions') || '[]');
+const submitHistory = document.getElementById('submitHistory');
+document.getElementById('submitForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const title = document.getElementById('submitTitle').value;
+  const course = submitCourse.value;
+  const fileName = document.getElementById('submitFile').files[0] ? document.getElementById('submitFile').files[0].name : 'No file';
+  submissions.push({title, course, fileName});
+  localStorage.setItem('submissions', JSON.stringify(submissions));
+  alert('Assignment submitted!');
+  location.reload();
+});
+submissions.forEach(s=>{
+  let row = submitHistory.insertRow();
+  row.insertCell(0).textContent = s.title;
+  row.insertCell(1).textContent = s.course;
+  row.insertCell(2).textContent = s.fileName;
+});
+document.getElementById('submitForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const title = document.getElementById('submitTitle').value;
+  const course = submitCourse.value;
+  const fileName = document.getElementById('submitFile').files[0] ? document.getElementById('submitFile').files[0].name : 'No file';
+  submissions.push({title, course, fileName});
+  localStorage.setItem('submissions', JSON.stringify(submissions));
+  showAlert(`Assignment "${title}" submitted!`, 2000);
+  setTimeout(()=>{ location.reload(); }, 1000);
+});
+
+</script>
+
+</body>
+</html>

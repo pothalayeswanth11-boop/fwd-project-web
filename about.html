@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="courses.html">Courses</a>
+  <a href="student.html">Student</a>
+  <a href="counselor.html">Counselor</a>
+  <a href="index.html">Logout</a>
+</nav>
+
+<div class="theme-switcher">
+  <button class="btn" onclick="setTheme('light')">Light</button>
+  <button class="btn" onclick="setTheme('dark')">Dark</button>
+</div>
+
+<section class="container">
+  <h2>About This Project</h2>
+  <p>This Online Course Management System allows students and counselors to manage courses and assignments easily. It demonstrates:</p>
+  <ul>
+    <li>Role-based login (Student / Counselor)</li>
+    <li>Course enrollment and management</li>
+    <li>Assignment uploads and submissions</li>
+    <li>Theme switching and dynamic UI</li>
+  </ul>
+</section>
+
+<script>
+function setTheme(theme){
+  document.body.className = theme;
+  const containers = document.querySelectorAll('.container');
+  containers.forEach(c => c.className = 'container '+theme);
+  const cards = document.querySelectorAll('.card');
+  cards.forEach(c => c.className = 'card '+theme);
+  localStorage.setItem('theme', theme);
+}
+setTheme(localStorage.getItem('theme') || 'light');
+</script>
+
+</body>
+</html>
